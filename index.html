@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f4e9">
+  <meta name="theme-color" content="#fffdf8">
   <title>Yilai Zhao — Official Artist Website</title>
   <meta name="description" content="Official artist website of Yilai Zhao — composer, game developer, and creator of interactive music.">
   <link rel="canonical" href="https://yicubator.github.io/">
@@ -39,12 +39,20 @@
     a{color:inherit}
     .wrap{width:min(calc(100% - 44px),var(--max));margin:0 auto}
 
-    nav{
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      width:100%;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav-inner{
       display:flex;
       justify-content:space-between;
       align-items:center;
-      padding:28px 0;
-      border-bottom:1px solid var(--line);
+      padding:24px 0;
     }
 
     .wordmark{
@@ -166,9 +174,7 @@
       opacity:.95;
     }
 
-    .soleil .dot{
-      fill:var(--gold-soft);
-    }
+    .soleil .dot{fill:var(--gold-soft)}
 
     .soleil-tooltip{
       position:absolute;
@@ -177,7 +183,7 @@
       width:275px;
       padding:9px 11px;
       border:1px solid rgba(184,150,78,.15);
-      background:rgba(255,253,248,.96);
+      background:rgba(255,253,248,.98);
       color:#817765;
       box-shadow:0 10px 24px rgba(77,61,31,.08);
       font-family:Georgia,"Times New Roman",serif;
@@ -201,6 +207,7 @@
     section{
       padding:66px 0;
       border-top:1px solid var(--line);
+      scroll-margin-top:82px;
     }
 
     .grid{
@@ -257,6 +264,8 @@
     @media(max-width:780px){
       .nav-links{display:none}
 
+      .nav-inner{padding:20px 0}
+
       .hero{
         min-height:auto;
         padding:72px 0 58px;
@@ -285,6 +294,10 @@
         font-size:.78rem;
       }
 
+      section{
+        scroll-margin-top:68px;
+      }
+
       .grid{
         grid-template-columns:1fr;
         gap:18px;
@@ -301,8 +314,8 @@
 </head>
 
 <body>
-  <div class="wrap">
-    <nav>
+  <header class="site-header">
+    <nav class="nav-inner wrap">
       <a class="wordmark" href="https://yicubator.github.io/" aria-label="Yicubator home">Yicubator</a>
       <div class="nav-links">
         <a href="#about">About</a>
@@ -311,7 +324,9 @@
         <a href="#contact">Contact</a>
       </div>
     </nav>
+  </header>
 
+  <div class="wrap">
     <main>
       <header class="hero">
         <div class="hero-copy">
