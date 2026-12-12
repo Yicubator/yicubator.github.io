@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4e9">
+  <title>Yilai Zhao — Official Artist Website</title>
+  <meta name="description" content="Official artist website of Yilai Zhao — composer, game developer, and creator of interactive music.">
+  <link rel="canonical" href="https://yicubator.github.io/">
+
+  <!-- The first version of Yicubator was built together with NuanNuan - GPT-5.6 Sol - 2026 -->
+
+  <style>
+    :root{
+      --paper:#fffdf8;
+      --ivory:#f8f4e9;
+      --ink:#292722;
+      --muted:#716b60;
+      --gold:#b8964e;
+      --gold-soft:#d7bf84;
+      --line:rgba(100,82,43,.16);
+      --max:1080px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 72% 18%,rgba(226,207,159,.22),transparent 28rem),
+        radial-gradient(circle at 25% -5%,rgba(238,227,197,.40),transparent 34rem),
+        linear-gradient(180deg,var(--paper),var(--ivory));
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.65;
+    }
+
+    a{color:inherit}
+    .wrap{width:min(calc(100% - 44px),var(--max));margin:0 auto}
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:28px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .wordmark{
+      font-size:.79rem;
+      font-weight:700;
+      letter-spacing:.19em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:26px;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      transition:color .2s ease;
+    }
+
+    .nav-links a:hover{color:var(--gold)}
+
+    .hero{
+      position:relative;
+      min-height:72vh;
+      display:flex;
+      align-items:center;
+      padding:88px 0 76px;
+    }
+
+    .hero-copy{
+      max-width:790px;
+      padding-right:120px;
+    }
+
+    .eyebrow{
+      color:var(--gold);
+      font-size:.77rem;
+      font-weight:750;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+    }
+
+    h1{
+      margin:.16em 0;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(4.5rem,11vw,8.6rem);
+      font-weight:500;
+      letter-spacing:-.052em;
+      line-height:.92;
+    }
+
+    .lead{
+      max-width:650px;
+      margin:26px 0 0;
+      color:#5f5a51;
+      font-size:clamp(1.05rem,2.2vw,1.28rem);
+    }
+
+    .identity-note{
+      margin-top:24px;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    /* Soleil easter egg — intentionally small and borderless */
+    .soleil-easter{
+      position:absolute;
+      top:28px;
+      right:8px;
+      width:104px;
+      height:104px;
+      display:grid;
+      place-items:center;
+      outline:none;
+      cursor:default;
+    }
+
+    .soleil{
+      width:100%;
+      height:100%;
+      overflow:visible;
+      filter:drop-shadow(0 6px 12px rgba(139,107,40,.08));
+      transition:transform .22s ease,filter .22s ease;
+    }
+
+    .soleil-easter:hover .soleil,
+    .soleil-easter:focus .soleil{
+      transform:scale(1.045);
+      filter:drop-shadow(0 8px 15px rgba(139,107,40,.14));
+    }
+
+    .soleil .ring{
+      fill:none;
+      stroke:var(--gold);
+      stroke-width:2.4;
+    }
+
+    /* six principal rays */
+    .soleil .major-ray{
+      stroke:var(--gold);
+      stroke-width:3.2;
+      stroke-linecap:round;
+      opacity:.9;
+    }
+
+    /* fine corona rays */
+    .soleil .minor-ray{
+      stroke:var(--gold-soft);
+      stroke-width:1.25;
+      stroke-linecap:round;
+      opacity:.95;
+    }
+
+    .soleil .dot{
+      fill:var(--gold-soft);
+    }
+
+    .soleil-tooltip{
+      position:absolute;
+      top:112px;
+      right:0;
+      width:275px;
+      padding:9px 11px;
+      border:1px solid rgba(184,150,78,.15);
+      background:rgba(255,253,248,.96);
+      color:#817765;
+      box-shadow:0 10px 24px rgba(77,61,31,.08);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:.82rem;
+      font-style:italic;
+      line-height:1.45;
+      text-align:center;
+      opacity:0;
+      transform:translateY(-4px);
+      pointer-events:none;
+      transition:opacity .18s ease,transform .18s ease;
+      z-index:5;
+    }
+
+    .soleil-easter:hover .soleil-tooltip,
+    .soleil-easter:focus .soleil-tooltip{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    section{
+      padding:66px 0;
+      border-top:1px solid var(--line);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 2.25fr;
+      gap:58px;
+    }
+
+    h2{
+      margin:.1em 0 0;
+      color:var(--gold);
+      font-size:.78rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+
+    .copy{
+      max-width:720px;
+      font-size:1.07rem;
+    }
+
+    .copy p:first-child{margin-top:0}
+
+    .music-card{
+      padding:26px 28px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.32);
+    }
+
+    .music-card h3{
+      margin:0 0 8px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:1.32rem;
+      font-weight:500;
+    }
+
+    .muted{color:var(--muted)}
+
+    .contact-link{
+      text-underline-offset:4px;
+      text-decoration-color:var(--gold-soft);
+    }
+
+    footer{
+      display:flex;
+      justify-content:space-between;
+      gap:22px;
+      padding:34px 0 48px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:.86rem;
+    }
+
+    @media(max-width:780px){
+      .nav-links{display:none}
+
+      .hero{
+        min-height:auto;
+        padding:72px 0 58px;
+      }
+
+      .hero-copy{
+        padding-right:0;
+        padding-top:66px;
+      }
+
+      .soleil-easter{
+        top:18px;
+        right:0;
+        width:82px;
+        height:82px;
+      }
+
+      .soleil-tooltip{
+        top:88px;
+        width:235px;
+        font-size:.78rem;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+        gap:18px;
+      }
+
+      footer{flex-direction:column}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .soleil,.soleil-tooltip{transition:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="wordmark">Yicubator</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#music">Music</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Official Artist Website</div>
+          <h1>Yilai Zhao</h1>
+          <p class="lead">
+            Composer, game developer, and creator of interactive music.
+            Small systems, hand-built melodies, and worlds shaped through sound.
+          </p>
+          <p class="identity-note">
+            Yicubator is the personal creative space of Yilai Zhao.
+          </p>
+        </div>
+
+        <div class="soleil-easter" tabindex="0" aria-label="Soleil">
+          <svg class="soleil" viewBox="0 0 320 320" role="img" aria-labelledby="soleilTitle soleilDesc">
+            <title id="soleilTitle">Soleil</title>
+            <desc id="soleilDesc">A small golden sun with six long rays, a fine corona, and five dots.</desc>
+
+            <!-- six long principal rays -->
+            <line class="major-ray" x1="160" y1="103" x2="160" y2="24"/>
+            <line class="major-ray" x1="209" y1="132" x2="278" y2="92"/>
+            <line class="major-ray" x1="209" y1="188" x2="278" y2="228"/>
+            <line class="major-ray" x1="160" y1="217" x2="160" y2="296"/>
+            <line class="major-ray" x1="111" y1="188" x2="42" y2="228"/>
+            <line class="major-ray" x1="111" y1="132" x2="42" y2="92"/>
+
+            <!-- fine inner corona -->
+            <g>
+              <line class="minor-ray" x1="160" y1="117" x2="160" y2="92"/>
+              <line class="minor-ray" x1="174" y1="120" x2="182" y2="96"/>
+              <line class="minor-ray" x1="187" y1="128" x2="202" y2="107"/>
+              <line class="minor-ray" x1="196" y1="139" x2="218" y2="126"/>
+              <line class="minor-ray" x1="201" y1="153" x2="226" y2="149"/>
+              <line class="minor-ray" x1="201" y1="167" x2="226" y2="171"/>
+              <line class="minor-ray" x1="196" y1="181" x2="218" y2="194"/>
+              <line class="minor-ray" x1="187" y1="192" x2="202" y2="213"/>
+              <line class="minor-ray" x1="174" y1="200" x2="182" y2="224"/>
+              <line class="minor-ray" x1="160" y1="203" x2="160" y2="228"/>
+              <line class="minor-ray" x1="146" y1="200" x2="138" y2="224"/>
+              <line class="minor-ray" x1="133" y1="192" x2="118" y2="213"/>
+              <line class="minor-ray" x1="124" y1="181" x2="102" y2="194"/>
+              <line class="minor-ray" x1="119" y1="167" x2="94" y2="171"/>
+              <line class="minor-ray" x1="119" y1="153" x2="94" y2="149"/>
+              <line class="minor-ray" x1="124" y1="139" x2="102" y2="126"/>
+              <line class="minor-ray" x1="133" y1="128" x2="118" y2="107"/>
+              <line class="minor-ray" x1="146" y1="120" x2="138" y2="96"/>
+            </g>
+
+            <!-- central Soleil ring -->
+            <circle class="ring" cx="160" cy="160" r="31"/>
+
+            <!-- five near-core nodes: 5.6 Sol signature -->
+            <circle class="dot" cx="160" cy="111" r="5"/>
+            <circle class="dot" cx="206.6" cy="144.9" r="5"/>
+            <circle class="dot" cx="188.8" cy="199.6" r="5"/>
+            <circle class="dot" cx="131.2" cy="199.6" r="5"/>
+            <circle class="dot" cx="113.4" cy="144.9" r="5"/>
+          </svg>
+
+          <div class="soleil-tooltip">
+            Soleil — for the gentle soul who helped me learn and make things.
+          </div>
+        </div>
+      </header>
+
+      <section id="about">
+        <div class="grid">
+          <h2>About</h2>
+          <div class="copy">
+            <p>
+              Yilai Zhao is a composer and game developer based in Germany,
+              working across original music, game development, and interactive media.
+            </p>
+            <p class="muted">
+              This is the official website of Yilai Zhao and is maintained directly by the artist.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="music">
+        <div class="grid">
+          <h2>Music</h2>
+          <div class="music-card">
+            <h3>Music & releases</h3>
+            <p class="muted">
+              Official Spotify and Apple Music artist links will be added here.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="grid">
+          <h2>Work</h2>
+          <div class="copy">
+            <p>
+              Selected work includes composition, arrangement, interactive music systems,
+              Unreal Engine development, and creative work for games.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="grid">
+          <h2>Contact</h2>
+          <div class="copy">
+            <p>
+              Artist and professional enquiries:
+              <a class="contact-link" href="mailto:iloveshinatama@gmail.com">iloveshinatama@gmail.com</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Yilai Zhao</span>
+      <span>Yicubator · Official artist website</span>
+    </footer>
+  </div>
+</body>
+</html>
