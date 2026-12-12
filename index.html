@@ -8,6 +8,20 @@
   <meta name="description" content="Official artist website of Yilai Zhao — composer, game developer, and creator of interactive music.">
   <link rel="canonical" href="https://yicubator.github.io/">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yilai Zhao",
+    "url": "https://yicubator.github.io/",
+    "email": "mailto:iloveshinatama@gmail.com",
+    "sameAs": [
+      "https://open.spotify.com/artist/3DYeEDlVrMjTgk3uxQqOiN",
+      "https://music.apple.com/de/artist/yilai-zhao/6818073554"
+    ]
+  }
+  </script>
+
   <!-- The first version of Yicubator was built together with NuanNuan - GPT-5.6 Sol - 2026 -->
 
   <style>
@@ -128,6 +142,40 @@
       font-size:.9rem;
     }
 
+    .artist-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:24px;
+    }
+
+    .platform-link{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:8px 13px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:#5f5a51;
+      background:rgba(255,255,255,.30);
+      font-size:.86rem;
+      text-decoration:none;
+      transition:border-color .2s ease,color .2s ease,background .2s ease,transform .2s ease;
+    }
+
+    .platform-link:hover,
+    .platform-link:focus{
+      color:var(--gold);
+      border-color:var(--gold-soft);
+      background:rgba(255,253,248,.72);
+      transform:translateY(-1px);
+    }
+
+    .external-mark{
+      font-size:.78em;
+      opacity:.72;
+    }
+
     .soleil-easter{
       position:absolute;
       top:28px;
@@ -232,16 +280,37 @@
     .copy p:first-child{margin-top:0}
 
     .music-card{
-      padding:26px 28px;
+      padding:28px 30px;
       border:1px solid var(--line);
       background:rgba(255,255,255,.32);
     }
 
-    .music-card h3{
+    .music-kicker{
       margin:0 0 8px;
+      color:var(--gold);
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+
+    .music-card h3{
+      margin:0;
       font-family:Georgia,"Times New Roman",serif;
-      font-size:1.32rem;
+      font-size:1.6rem;
       font-weight:500;
+    }
+
+    .music-card .track-note{
+      margin:8px 0 20px;
+      color:var(--muted);
+      font-size:.94rem;
+    }
+
+    .track-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
     }
 
     .muted{color:var(--muted)}
@@ -265,6 +334,15 @@
       .nav-links{display:none}
 
       .nav-inner{padding:20px 0}
+
+      .artist-links,
+      .track-links{
+        gap:8px;
+      }
+
+      .platform-link{
+        padding:8px 11px;
+      }
 
       .hero{
         min-height:auto;
@@ -339,6 +417,14 @@
           <p class="identity-note">
             Yicubator is the personal creative space of Yilai Zhao.
           </p>
+          <div class="artist-links" aria-label="Official artist profiles">
+            <a class="platform-link" href="https://open.spotify.com/artist/3DYeEDlVrMjTgk3uxQqOiN" target="_blank" rel="noopener noreferrer">
+              Spotify artist <span class="external-mark" aria-hidden="true">↗</span>
+            </a>
+            <a class="platform-link" href="https://music.apple.com/de/artist/yilai-zhao/6818073554" target="_blank" rel="noopener noreferrer">
+              Apple Music artist <span class="external-mark" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
         <div class="soleil-easter" tabindex="0" aria-label="Soleil">
@@ -408,10 +494,17 @@
         <div class="grid">
           <h2>Music</h2>
           <div class="music-card">
-            <h3>Music & releases</h3>
-            <p class="muted">
-              Official Spotify and Apple Music artist links will be added here.
-            </p>
+            <p class="music-kicker">Featured track</p>
+            <h3>Nostalgia</h3>
+            <p class="track-note">Listen to the track on your preferred platform.</p>
+            <div class="track-links">
+              <a class="platform-link" href="https://open.spotify.com/track/0VrCnet6xcw4PBZHlGLuY7" target="_blank" rel="noopener noreferrer">
+                Spotify <span class="external-mark" aria-hidden="true">↗</span>
+              </a>
+              <a class="platform-link" href="https://music.apple.com/de/song/nostalgia/6818074691" target="_blank" rel="noopener noreferrer">
+                Apple Music <span class="external-mark" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
