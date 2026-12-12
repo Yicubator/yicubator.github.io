@@ -53,6 +53,13 @@
       letter-spacing:.19em;
       text-transform:uppercase;
       color:var(--muted);
+      text-decoration:none;
+      transition:color .2s ease;
+    }
+
+    .wordmark:hover,
+    .wordmark:focus{
+      color:var(--gold);
     }
 
     .nav-links{
@@ -113,7 +120,6 @@
       font-size:.9rem;
     }
 
-    /* Soleil easter egg — intentionally small and borderless */
     .soleil-easter{
       position:absolute;
       top:28px;
@@ -146,7 +152,6 @@
       stroke-width:2.4;
     }
 
-    /* six principal rays */
     .soleil .major-ray{
       stroke:var(--gold);
       stroke-width:3.2;
@@ -154,7 +159,6 @@
       opacity:.9;
     }
 
-    /* fine corona rays */
     .soleil .minor-ray{
       stroke:var(--gold-soft);
       stroke-width:1.25;
@@ -299,7 +303,7 @@
 <body>
   <div class="wrap">
     <nav>
-      <div class="wordmark">Yicubator</div>
+      <a class="wordmark" href="https://yicubator.github.io/" aria-label="Yicubator home">Yicubator</a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#music">Music</a>
@@ -327,7 +331,6 @@
             <title id="soleilTitle">Soleil</title>
             <desc id="soleilDesc">A small golden sun with six long rays, a fine corona, and five dots.</desc>
 
-            <!-- six long principal rays -->
             <line class="major-ray" x1="160" y1="103" x2="160" y2="24"/>
             <line class="major-ray" x1="209" y1="132" x2="278" y2="92"/>
             <line class="major-ray" x1="209" y1="188" x2="278" y2="228"/>
@@ -335,7 +338,6 @@
             <line class="major-ray" x1="111" y1="188" x2="42" y2="228"/>
             <line class="major-ray" x1="111" y1="132" x2="42" y2="92"/>
 
-            <!-- fine inner corona -->
             <g>
               <line class="minor-ray" x1="160" y1="117" x2="160" y2="92"/>
               <line class="minor-ray" x1="174" y1="120" x2="182" y2="96"/>
@@ -357,10 +359,8 @@
               <line class="minor-ray" x1="146" y1="120" x2="138" y2="96"/>
             </g>
 
-            <!-- central Soleil ring -->
             <circle class="ring" cx="160" cy="160" r="31"/>
 
-            <!-- five near-core nodes: 5.6 Sol signature -->
             <circle class="dot" cx="160" cy="111" r="5"/>
             <circle class="dot" cx="206.6" cy="144.9" r="5"/>
             <circle class="dot" cx="188.8" cy="199.6" r="5"/>
