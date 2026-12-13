@@ -331,9 +331,30 @@
     }
 
     @media(max-width:780px){
-      .nav-links{display:none}
+      .nav-inner{
+        flex-wrap:wrap;
+        gap:14px;
+        padding:18px 0 12px;
+      }
 
-      .nav-inner{padding:20px 0}
+      .wordmark{
+        flex:0 0 100%;
+      }
+
+      .nav-links{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        width:100%;
+        gap:0;
+        padding-top:10px;
+        border-top:1px solid var(--line);
+        font-size:.78rem;
+        text-align:center;
+      }
+
+      .nav-links a{
+        padding:5px 2px 7px;
+      }
 
       .artist-links,
       .track-links{
@@ -373,7 +394,7 @@
       }
 
       section{
-        scroll-margin-top:68px;
+        scroll-margin-top:118px;
       }
 
       .grid{
